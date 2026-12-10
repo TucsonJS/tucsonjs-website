@@ -47,19 +47,11 @@ export const site: SiteInfo = {
 // entry as the featured "Next Event" and lists any others below it.
 export const events: MeetupEvent[] = [
   {
-    title: 'TucsonJS November Meetup',
-    date: 'Thursday, November 19th',
-    time: '5:00 pm - 9:00 pm',
-    isoDate: '2026-11-19',
-    location: '1510 E University Blvd, Tucson, AZ',
-    lumaUrl: 'https://luma.com/m5v5yk9a?utm_source=website',
-  },
-  {
     title: 'TucsonJS December Meetup',
     date: 'Thursday, December 17th',
     time: 'TBD',
     isoDate: '2026-12-17',
-    location: '1510 E University Blvd, Tucson, AZ',
+    location: 'TBD',
     lumaUrl: null,
   },
 ];
