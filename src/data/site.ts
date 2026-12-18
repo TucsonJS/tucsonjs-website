@@ -47,10 +47,10 @@ export const site: SiteInfo = {
 // entry as the featured "Next Event" and lists any others below it.
 export const events: MeetupEvent[] = [
   {
-    title: 'TucsonJS December Meetup',
-    date: 'Thursday, December 17th',
-    time: 'TBD',
-    isoDate: '2026-12-17',
+    title: 'TucsonJS Januaary Meetup',
+    date: 'Thursday, January 21st',
+    time: '5:00pm - 9:00pm',
+    isoDate: '2027-01-21',
     location: 'TBD',
     lumaUrl: null,
   },
