@@ -84,6 +84,7 @@ Meetup details (next event, cadence, venue) and links (Luma, Discord, GitHub, Co
 | `npm run format:check` | Check if code is formatted correctly         |
 | `npm run typecheck`    | Type-check the site, including Astro files   |
 | `npm run check`        | Run linting, format and type checking        |
+| `npm test`             | Run the unit tests                           |
 | `npm run test:e2e`     | Build the site and run the browser tests     |
 
 ## 🚀 Deployment
@@ -109,7 +110,13 @@ npm run build
 # Upload the contents of ./dist/ to your hosting provider
 ```
 
-## 🧪 Browser Tests
+## 🧪 Tests
+
+### Unit tests
+
+[Vitest](https://vitest.dev) tests sit next to the code in `src/data/`. They cover which events count as upcoming, and catch date typos in `site.ts`. Run them with `npm test`.
+
+### Browser tests
 
 [Playwright](https://playwright.dev) tests in `tests/` run against the production build at desktop and mobile sizes. Requests to other sites (analytics, fonts, icons) are replaced with empty responses, so tests never reach real services. If you add a new outside service or icon, add it to the list in `tests/fixtures.ts` or `tests/site.spec.ts`.
 
@@ -120,7 +127,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Every pull request runs these tests along with `npm run check`.
+Every pull request runs both sets of tests along with `npm run check`.
 
 ## 🎨 Code Quality
 
