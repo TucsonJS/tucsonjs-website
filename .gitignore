@@ -5,6 +5,10 @@ node_modules/
 dist/
 .astro/
 
+# Playwright output
+playwright-report/
+test-results/
+
 # Environment variables
 .env
 .env.local

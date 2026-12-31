@@ -11,7 +11,9 @@
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run lint && npm run format:check",
+    "typecheck": "astro check",
+    "check": "npm run lint && npm run format:check && npm run typecheck",
+    "test:e2e": "npm run build && playwright test",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -27,9 +29,11 @@
     "astro": "^5.18.2"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^9.37.0",
+    "@playwright/test": "^1.66.1",
     "@typescript-eslint/eslint-plugin": "^8.46.1",
     "@typescript-eslint/parser": "^8.46.1",
     "eslint": "^9.37.0",
@@ -38,6 +42,12 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "3.6.2",
-    "prettier-plugin-astro": "0.14.1"
+    "prettier-plugin-astro": "0.14.1",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@napi-rs/wasm-runtime": {
+      "@emnapi/runtime": "2.0.0-beta.3"
+    }
   }
 }
