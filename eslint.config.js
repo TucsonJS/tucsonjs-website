@@ -20,11 +20,21 @@ export default [
     },
     rules: {
       ...typescript.configs.recommended.rules,
+      // TypeScript reports undefined names itself (npm run typecheck).
+      'no-undef': 'off',
     },
   },
   ...astro.configs['flat/recommended'],
   prettier,
   {
-    ignores: ['dist/', 'node_modules/', '.astro/', 'public/', '**/*.astro'],
+    ignores: [
+      'dist/',
+      'node_modules/',
+      '.astro/',
+      'public/',
+      'playwright-report/',
+      'test-results/',
+      '**/*.astro',
+    ],
   },
 ];
