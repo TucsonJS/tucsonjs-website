@@ -47,7 +47,7 @@ export const site: SiteInfo = {
 // entry as the featured "Next Event" and lists any others below it.
 export const events: MeetupEvent[] = [
   {
-    title: 'TucsonJS Januaary Meetup',
+    title: 'TucsonJS January Meetup',
     date: 'Thursday, January 21st',
     time: '5:00pm - 9:00pm',
     isoDate: '2027-01-21',
