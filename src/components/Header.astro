@@ -1,7 +1,11 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import logo from '../assets/brand/logo-skyline.png';
-import { site } from '../data/site';
+import { events, site } from '../data/site';
+import { getUpcomingEvents } from '../data/upcoming';
+
+// The event section is left out when nothing is upcoming, so its link is too.
+const hasUpcomingEvents = getUpcomingEvents(events).length > 0;
 ---
 
 <header class="site-header">
@@ -12,7 +16,7 @@ import { site } from '../data/site';
     </a>
 
     <nav class="nav" aria-label="Primary">
-      <a href="#next-event">Next Event</a>
+      {hasUpcomingEvents && <a href="#next-event">Next Event</a>}
       <a href="#about">About</a>
       <a href="#conduct">Code of Conduct</a>
       <a href="#community">Community</a>
