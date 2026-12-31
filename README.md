@@ -13,7 +13,8 @@ Meetup details (next event, cadence, venue) and links (Luma, Discord, GitHub, Co
 ├── .github/
 │   └── workflows/
 │       ├── checks.yml          # Checks run on every pull request
-│       └── deploy.yml          # GitHub Pages deployment
+│       ├── deploy.yml          # GitHub Pages deployment
+│       └── weekly-rebuild.yml  # Redeploys every Friday to drop past events
 ├── public/
 │   ├── favicon.png
 │   └── og-image.png
@@ -91,6 +92,8 @@ Meetup details (next event, cadence, venue) and links (Luma, Discord, GitHub, Co
 
 This project is configured to automatically deploy to GitHub Pages when you push to the `main` branch.
 
+It also redeploys early every Friday, so a past meetup drops off the page without an edit. GitHub turns this schedule off after 60 days without repository activity. To turn it back on, open **Weekly rebuild** in the Actions tab and choose **Enable workflow**.
+
 ### Setup GitHub Pages
 
 1. Push your code to a GitHub repository
@@ -143,6 +146,7 @@ This project includes:
 - `eslint.config.js`: ESLint configuration for TypeScript and Astro
 - `.github/workflows/checks.yml`: GitHub Actions workflow for pull request checks
 - `.github/workflows/deploy.yml`: GitHub Actions workflow for deployment
+- `.github/workflows/weekly-rebuild.yml`: GitHub Actions workflow for the Friday redeploy
 
 ## 👀 Want to learn more?
 

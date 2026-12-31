@@ -1,0 +1,25 @@
+name: Weekly rebuild
+
+# Rebuilds the site after each Thursday meetup so past events drop off the
+# page. This is separate from deploy.yml because GitHub disables scheduled
+# workflows after 60 days without repository activity, and that must not stop
+# normal deploys. If it gets disabled, turn it back on from the Actions tab.
+on:
+  schedule:
+    - cron: '17 7 * * 5' # Fridays, 12:17 am in Tucson (UTC-7 all year)
+  # Allows you to run this workflow manually from the Actions tab on GitHub.
+  workflow_dispatch:
+
+# Allow this job to start the deploy workflow
+permissions:
+  actions: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start the deploy workflow
+        run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
