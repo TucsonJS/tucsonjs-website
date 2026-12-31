@@ -12,6 +12,7 @@ Meetup details (next event, cadence, venue) and links (Luma, Discord, GitHub, Co
 /
 ├── .github/
 │   └── workflows/
+│       ├── checks.yml          # Checks run on every pull request
 │       └── deploy.yml          # GitHub Pages deployment
 ├── public/
 │   ├── favicon.png
@@ -81,7 +82,9 @@ Meetup details (next event, cadence, venue) and links (Luma, Discord, GitHub, Co
 | `npm run lint:fix`     | Run ESLint and fix auto-fixable issues       |
 | `npm run format`       | Format code with Prettier                    |
 | `npm run format:check` | Check if code is formatted correctly         |
-| `npm run check`        | Run both linting and format checking         |
+| `npm run typecheck`    | Type-check the site, including Astro files   |
+| `npm run check`        | Run linting, format and type checking        |
+| `npm run test:e2e`     | Build the site and run the browser tests     |
 
 ## 🚀 Deployment
 
@@ -106,6 +109,19 @@ npm run build
 # Upload the contents of ./dist/ to your hosting provider
 ```
 
+## 🧪 Browser Tests
+
+[Playwright](https://playwright.dev) tests in `tests/` run against the production build at desktop and mobile sizes. Requests to other sites (analytics, fonts, icons) are replaced with empty responses, so tests never reach real services. If you add a new outside service or icon, add it to the list in `tests/fixtures.ts` or `tests/site.spec.ts`.
+
+Install the test browser once, then run the tests:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Every pull request runs these tests along with `npm run check`.
+
 ## 🎨 Code Quality
 
 This project includes:
@@ -118,6 +134,7 @@ This project includes:
 
 - `.prettierrc`: Prettier configuration with the Astro plugin
 - `eslint.config.js`: ESLint configuration for TypeScript and Astro
+- `.github/workflows/checks.yml`: GitHub Actions workflow for pull request checks
 - `.github/workflows/deploy.yml`: GitHub Actions workflow for deployment
 
 ## 👀 Want to learn more?
